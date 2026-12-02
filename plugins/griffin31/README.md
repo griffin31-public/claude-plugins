@@ -31,6 +31,8 @@ claude plugin install griffin31@griffin31-plugins
 
 Then start a new session, run `/mcp`, choose `griffin31` and sign in with your Microsoft account. No token is needed.
 
+In Claude, install the plugin, open its Connectors tab, connect Griffin31 and sign in with your Microsoft account.
+
 ## Try it
 
 - "Where does this tenant stand, and what should I fix first?"
@@ -42,7 +44,7 @@ You can also start a skill directly with `/griffin31:get-started` or `/griffin31
 
 ## Troubleshooting
 
-- **Griffin31 tools fail with an authorization error:** the sign-in is missing or has ended. Run `/mcp`, choose `griffin31` and sign in again.
+- **Griffin31 tools fail with an authorization error:** the sign-in is missing or has ended. In Claude Code run `/mcp`, choose `griffin31` and sign in again; in Claude, connect Griffin31 again on the plugin's Connectors tab.
 - **No Griffin31 tools at all:** run `/mcp` and check that the `griffin31` server is connected.
 - **Some recommendations show as blocked or missing:** Griffin31 can't assess what it lacks permissions or licences for. The start of every session says which; the dashboard shows how to grant them.
 - **A fix doesn't show as passed:** results change only with the next scan. Check the last scan time in the dashboard.
