@@ -1,8 +1,8 @@
 {
   "name": "griffin31",
   "displayName": "Griffin31",
-  "version": "0.4.0",
-  "description": "Work a Griffin31 account from Claude Code: pick where to start, plan what to fix, and remediate it in the Microsoft portals.",
+  "version": "0.4.1",
+  "description": "Work a Griffin31 account from Claude: pick where to start, plan what to fix, and remediate it in the Microsoft portals.",
   "author": {
     "name": "Griffin31",
     "email": "support@griffin31.ai",

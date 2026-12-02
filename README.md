@@ -1,6 +1,6 @@
 # Griffin31 plugins for Claude
 
-Claude Code plugins from [Griffin31](https://www.griffin31.com), Microsoft 365 security posture management.
+Claude plugins from [Griffin31](https://www.griffin31.com), Microsoft 365 security posture management.
 
 | Plugin | What it does |
 |---|---|
