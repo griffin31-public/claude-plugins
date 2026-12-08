@@ -1,8 +1,0 @@
-{
-  "mcpServers": {
-    "griffin31": {
-      "type": "http",
-      "url": "https://api.griffin31.ai/mcp"
-    }
-  }
-}
