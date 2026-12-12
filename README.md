@@ -1,4 +1,4 @@
-<p align="center"><img src="assets/icon.png" alt="Griffin31" width="96"></p>
+<p align="center"><img src=".claude-plugin/icon.png" alt="Griffin31" width="96"></p>
 
 # Griffin31 for Claude
 
