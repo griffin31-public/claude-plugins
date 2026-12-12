@@ -57,5 +57,6 @@ You can also start a skill directly with `/griffin31:get-started` or `/griffin31
 - Support: [griffin31.com/contact](https://www.griffin31.com/contact/) or [support@griffin31.ai](mailto:support@griffin31.ai)
 - Documentation: [kb.griffin31.com](https://kb.griffin31.com)
 - Privacy policy: [griffin31.com/privacy-policy](https://www.griffin31.com/privacy-policy/)
+- Terms of service: [griffin31.com/terms](https://www.griffin31.com/terms/)
 - Trust Center: [kb.griffin31.com/trust-center](https://kb.griffin31.com/trust-center/)
 - To report a vulnerability, follow the [security policy](https://github.com/griffin31-public/.github/blob/main/SECURITY.md).
