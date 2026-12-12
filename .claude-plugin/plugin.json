@@ -1,6 +1,5 @@
 {
   "name": "griffin31",
-  "displayName": "Griffin31",
   "version": "0.6.0",
   "description": "Work a Griffin31 account from Claude: pick where to start, plan what to fix, and remediate it in the Microsoft portals.",
   "author": {
@@ -20,8 +19,5 @@
     "posture-management",
     "remediation"
   ],
-  "icon": "./assets/icon.png",
-  "documentationUrl": "https://kb.griffin31.com",
-  "supportUrl": "https://www.griffin31.com/contact/",
   "privacyPolicyUrl": "https://www.griffin31.com/privacy-policy/"
 }
