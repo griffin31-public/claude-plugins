@@ -33,11 +33,16 @@ If the Griffin31 tools are missing, or a call fails because the user isn't signe
 1. **Read it.** Call `get_recommendations` with `keys` set to the key. The default detail is the full record. Note the state, evidence, remediation, user impact, licences and `related`.
 2. **Check it still needs work.** If the state is passed, approved or exempted, it is done: say so and skip it. If the portal already shows the target value while Griffin31 says failed or partial, change nothing and tell the engineer what differs.
 3. **Check the related ones.** If a related recommendation is failed or unreviewed and this fix depends on it (for example a Conditional Access policy that must exclude emergency access accounts that do not exist yet), say so and propose to do that one first.
-4. **Show the plan and wait.** Give the engineer: the key and title, the setting and the value it will get, the portal path, the user impact, and how to undo it. Ask for approval.
-5. **Before.** Open the setting in the portal and note its current value.
-6. **Apply.** Follow the remediation steps in order. Where the remediation says to start a policy in report-only mode, do that; switching it on is a separate change with its own approval.
-7. **After.** Reload the setting and check that it shows the saved value.
-8. **Record.** Give the record in the chat (see below).
+4. **Read the delivery guide.** In a project, use the project's guide and the engineer's answers already in this conversation. Otherwise call `get_delivery_guide` with the key and follow the guide. On a Trial account there is no guide: say so once and go on.
+5. **The case.** `get_recommendations` gives the recommendation's open case; in a project it is usually open already. If there is none, call `upsert_case` with the recommendation as the `subject` and nothing else to open one. When the case has another owner, tell the engineer who owns it and ask before going on.
+6. **Show the plan and wait.** Give the engineer: the key and title, the setting and the value it will get, the portal path, the user impact, and how to undo it. Ask for approval.
+7. **Start the case.** When the engineer approves, call `upsert_case` with the case `key` and `status` set to `in_progress`. A case with no owner becomes the engineer's.
+8. **Before.** Open the setting in the portal and note its current value.
+9. **Apply.** Follow the remediation steps in order. Where the remediation says to start a policy in report-only mode, do that; switching it on is a separate change with its own approval.
+10. **After.** Reload the setting and check that it shows the saved value.
+11. **Record.** Write the record as a case comment (see below).
+
+If `upsert_case` is not among your tools, skip steps 5 and 7 and keep the record in the chat.
 
 ## Manual recommendations and decisions
 
@@ -45,14 +50,20 @@ A manual recommendation has no automatic check: an administrator reviews the set
 
 ## Record
 
-After each change, give the engineer a short record in the chat: key and title, tenant name and id, the date and time of the approval, the engineer who approved, the setting and its value before and after, the portal path, and the Griffin31 state before the change.
+After each change, write a short record: key and title, tenant name and id, the date and time of the approval, the engineer who approved, the setting and its value before and after, the portal path, and the Griffin31 state before the change.
 
-Save no files. Advise the engineer to keep the record, with their own screenshots of the setting, as their evidence.
+Add the record to the case as a comment with `upsert_case`, and give the engineer the case's "See in Griffin31" link. For a screenshot of the setting, the engineer opens that link, edits the comment and attaches the image.
+
+Without the case tools, give the record in the chat and advise the engineer to keep it, with their own screenshots of the setting, as their evidence.
+
+Save no files.
 
 Never put a password, token or key in the record.
 
 ## After the changes
 
-Griffin31 shows the new state only after its next scan. Tell the engineer that each fix is applied, and that the state updates once `get_account` shows a later `lastScanEnd`. Do not report a recommendation as passed before that.
+Griffin31 shows the new state only after its next scan. Tell the engineer that each fix is applied, and that the state updates once `get_account` shows a later `lastScanEnd`. Do not report a recommendation as passed before that. The case stays In progress until then: Griffin31 closes it when the recommendation passes.
 
-Close with a short list: what was changed, and what was skipped and why.
+Close with a short list: what was changed, and what was skipped and why. In a project, propose the next recommendation from `get_case` on the project's case (`progress.next`).
+
+When a project's `progress.needsAction` is 0 after a scan, offer to close its case: `upsert_case` with its `key`, `status` `done` and `outcome` `completed`, with a short comment of what was delivered. When the engineer stops a project, close it with `outcome` `wontdo` and the reason as the comment.
