@@ -54,17 +54,9 @@ You can also start a skill directly with `/griffin31:get-started` or `/griffin31
 
 ## Support
 
-- [Help Center](https://kb.griffin31.com) · [Trust Center](https://kb.griffin31.com/trust-center/) · [Privacy](https://www.griffin31.com/privacy-policy/)
-- Questions: [support@griffin31.ai](mailto:support@griffin31.ai)
-- Security issues: see the [security policy](https://github.com/griffin31-public/.github/blob/main/SECURITY.md).
-
-## Releasing
-
-For Griffin31 maintainers. The plugin is this repository's `main` branch; the skills come from the Griffin31 server and are never edited here.
-
-1. Copy `get-started/SKILL.md` and `remediate/SKILL.md` from `services/app-server/src/mcp/skills/` on the server repository's `prod` branch into `skills/`, unchanged.
-2. Bump `version` in `.claude-plugin/plugin.json`.
-3. Run `claude plugin validate .`, then open a pull request to `main`.
-4. After the merge, tag `main` with `v<version>` and publish the GitHub release.
-
-Griffin31 is a product of [OnCloud](https://www.oncld.io/en/).
+- Support: [griffin31.com/contact](https://www.griffin31.com/contact/) or [support@griffin31.ai](mailto:support@griffin31.ai)
+- Documentation: [kb.griffin31.com](https://kb.griffin31.com)
+- Privacy policy: [griffin31.com/privacy-policy](https://www.griffin31.com/privacy-policy/)
+- Terms of service: [griffin31.com/terms](https://www.griffin31.com/terms/)
+- Trust Center: [kb.griffin31.com/trust-center](https://kb.griffin31.com/trust-center/)
+- To report a vulnerability, follow the [security policy](https://github.com/griffin31-public/.github/blob/main/SECURITY.md).
