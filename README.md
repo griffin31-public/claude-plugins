@@ -7,9 +7,12 @@ See, prove and fix your Microsoft 365 security from Claude. This plugin connects
 ## What you can do
 
 - **Get started:** your score, where to begin (fix-first items, quick wins, stories and threats) and a plan for the open recommendations, with their risk, effort and the related checks to fix together.
-- **Remediate:** apply one approved change at a time in the portals you're signed in to, with a record of each in the chat.
+- **Remediate:** apply one approved change at a time in the portals you're signed in to, and record each one in a Griffin31 case.
 
-Griffin31's tools only read your account. Every change in the tenant is one you approve.
+## What the plugin changes
+
+- **In your Griffin31 account:** the tools read your score, recommendations, stories, threats and cases. One tool, `upsert_case`, writes: it opens, updates and closes cases (owner, status, outcome and comments) to track the work. It needs write access to cases; without it, the record stays in the chat.
+- **In the Microsoft 365 tenant:** the Griffin31 tools change nothing. The Remediate skill guides changes in the admin portals you're signed in to, one at a time, and every one is a change you approve.
 
 ## Connector or plugin
 
