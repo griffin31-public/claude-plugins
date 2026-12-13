@@ -1,3 +1,9 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# requires-python = ">=3.9"
+# dependencies = []
+# ///
+
 """Build portable and Microsoft 365 archives with Python 3.9+."""
 import argparse
 import json

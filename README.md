@@ -31,16 +31,16 @@ copilot plugin install griffin31-public/claude-plugins
 
 ## Microsoft 365 Copilot Cowork
 
-Build the packages with Python 3.9 or later from the repository root:
+From the repository root, run the build with [uv](https://docs.astral.sh/uv/). The script declares Python 3.9 or later and uses only the standard library. On macOS and Linux you can also run `./build.py` directly.
 
 ```bash
-python3 build.py
+uv run build.py
 ```
 
 The dist folder contains the portable ZIP and a Microsoft 365 skills-only ZIP. Use the latter only where Griffin31 tools are already available. For a package that includes the remote MCP connector, [register dynamic OAuth in Microsoft Developer Portal](https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers) and run:
 
 ```bash
-python3 build.py --dcr-reference "YOUR_MICROSOFT_DCR_REFERENCE_ID"
+uv run build.py --dcr-reference "YOUR_MICROSOFT_DCR_REFERENCE_ID"
 ```
 
 Pass only the configuration reference, never a secret. The connected ZIP uses dynamic tool discovery. Validate the ZIP in Developer Portal and test in a tenant supporting manifest 1.30, agentSkills and the chosen connector authentication. Use one Microsoft variant at a time. Both use the same app ID. For upgrades increase the version in plugin.json. If updating an existing app, use its registered ID in microsoft365/manifest.json.
