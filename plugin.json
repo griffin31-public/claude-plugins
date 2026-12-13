@@ -1,0 +1,41 @@
+{
+  "name": "griffin31",
+  "version": "0.6.1",
+  "author": {
+    "name": "Griffin31",
+    "email": "support@griffin31.ai",
+    "url": "https://www.griffin31.com"
+  },
+  "description": "Review Microsoft 365 security, plan Griffin31 projects and guide approved fixes. Case updates require write access. Portal automation requires a connected browser.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Griffin31",
+        "developerName": "Griffin31",
+        "shortDescription": "Review Microsoft 365 security",
+        "longDescription": "Review Microsoft 365 security, plan Griffin31 projects and guide approved fixes. Case updates require write access. Portal automation requires a connected browser.",
+        "category": "Business & Operations",
+        "logo": "./.claude-plugin/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png",
+        "defaultPrompt": "Where does this tenant stand, and what project should I work on next?",
+        "websiteURL": "https://www.griffin31.com",
+        "supportURL": "https://www.griffin31.com/contact/",
+        "privacyPolicyURL": "https://www.griffin31.com/privacy-policy/",
+        "termsOfServiceURL": "https://www.griffin31.com/terms/"
+      }
+    }
+  },
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "homepage": "https://www.griffin31.com",
+  "repository": "https://github.com/griffin31-public/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "microsoft-365",
+    "security",
+    "entra-id",
+    "intune",
+    "defender",
+    "posture-management",
+    "remediation"
+  ]
+}

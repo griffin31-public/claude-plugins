@@ -11,11 +11,15 @@ Use only the Griffin31 tools for Griffin31 data. Recommendations are named by ke
 
 A project is a story or threat delivered at the customer. Its open case says it is running, and the case's owner is working on it. Its recommendations get their own cases.
 
+## Case permissions
+
+Case writes require permission. Explain the intended case changes and obtain confirmation before writing. If upsert_case is missing or denied, continue read-only. Skip all writes, keep the plan and records in chat, and never claim they were saved. For a new project without a case, use list_recommendations with presetView needs_action and the selected story or threat filter instead of reading a nonexistent case.
+
 ## If Griffin31 is not connected
 
 If the Griffin31 tools are missing, or a call fails because the user isn't signed in, don't investigate or explain. Say one line and stop:
 
-"Griffin31 isn't connected. In Claude Code, run /mcp and sign in to the Griffin31 server. In Claude chat, connect Griffin31 under Connectors. Then ask me again."
+"Griffin31 isn't connected. Connect Griffin31 in your client’s plugin or MCP settings and sign in with Microsoft. Then ask me again."
 
 ## 1. Hello
 
@@ -40,8 +44,8 @@ Call `get_case` with the project's case key. Read `progress` and `members`. Say 
 The engineer picked a story or threat, by key, by name or in their own words. If the words name exactly one in `list_stories` or `list_threats`, take its key and say which one you took; if they could name several, show those and ask.
 
 1. **The guide.** Call `get_delivery_guide` with the key. On a Trial account it returns `reason` `trial`: say once that delivery guides come with a Premium plan, and go on without one. Give the engineer a three-line overview from the guide, then all its questions in one message, each with its suggestion. Wait for the answers, or for "go with the suggestions".
-2. **Open the project.** Say what you will do: "I'll open the <name> case and a case for each of its <n> recommendations that need action, assigned to you." On a yes, call `upsert_case` with `subject` `{"type": "story" or "threat", "key": "<key>"}`, `owner` `me`, `status` `in_progress`, `openMembers` true, and a `comment` with the answers to the guide's questions. If it returns a case that was already open (`opened` false) with another owner, tell the engineer who owns it and ask before going on. `members.alreadyOpen` lists recommendation cases that were open before: say whose they are if the engineer asks.
-3. **The plan.** Call `get_case` with the project's key. Give a short ordered plan from `members` that need action, at most 10 rows: key, name, state, risk, and one reason for its place, following the guide's Rollout section. Put `progress.next` first unless the guide says otherwise.
+2. **Open the project.** Say what you will do: "I'll open the <name> case and a case for each of its <n> recommendations that need action, assigned to you." First check list_stories or list_threats for an existing case. If open, show the owner and offer to continue by case key without reassigning it. If ownership is uncertain, pause. For a new project, on a yes, call `upsert_case` with `subject` `{"type": "story" or "threat", "key": "<key>"}`, `owner` `me`, `status` `in_progress`, `openMembers` true, and a `comment` with the answers to the guide's questions. If it returns a case that was already open (`opened` false) with another owner, tell the engineer who owns it and ask before going on. `members.alreadyOpen` lists recommendation cases that were open before: say whose they are if the engineer asks.
+3. **The plan.** Call `get_case` with the returned case key. Give a short ordered plan from `members` that need action, at most 10 rows: key, name, state, risk, and one reason for its place, following the guide's Rollout section. Put `progress.next` first unless the guide says otherwise.
 4. **Fix the first one together.** Propose the first row and continue with the `remediate` skill.
 
 ## 4. Anything else

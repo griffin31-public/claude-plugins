@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "0.6.1",
+  "id": "d655b42c-a1dc-41ca-b956-4f9ecb2526cc",
+  "developer": {
+    "name": "Griffin31",
+    "websiteUrl": "https://www.griffin31.com",
+    "privacyUrl": "https://www.griffin31.com/privacy-policy/",
+    "termsOfUseUrl": "https://www.griffin31.com/terms/"
+  },
+  "name": {"short": "Griffin31"},
+  "description": {
+    "short": "Review Microsoft 365 security and plan fixes with Griffin31.",
+    "full": "Use Griffin31 to review your tenant score, plan security projects and walk through approved fixes. Requires access to Griffin31 MCP tools."
+  },
+  "icons": {"color": "color.png", "outline": "outline.png"},
+  "accentColor": "#252525",
+  "agentSkills": [
+    {"folder": "skills/get-started"},
+    {"folder": "skills/remediate"}
+  ]
+}

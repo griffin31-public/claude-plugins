@@ -13,11 +13,15 @@ Griffin31 data comes from the Griffin31 tools. The portal work happens in the br
 
 If you have no browser tools, or cannot reach the engineer's browser, say so and ask whether the engineer wants a walkthrough. In a walkthrough you give one step at a time and the engineer does it in the portal. Once, at the start, give the tenant id from `get_account` and ask the engineer to confirm the portal shows the same one. The engineer still approves each change. Do not ask the engineer to read values back to you; the record then holds what you know.
 
+## Case permissions
+
+Case writes require permission. Explain the intended case changes and obtain confirmation before writing. If upsert_case is missing or denied, continue read-only. Skip all writes, keep the plan and records in chat, and never claim they were saved. For a new project without a case, use list_recommendations with presetView needs_action and the selected story or threat filter instead of reading a nonexistent case.
+
 ## If Griffin31 is not connected
 
 If the Griffin31 tools are missing, or a call fails because the user isn't signed in, don't investigate or explain. Say one line and stop:
 
-"Griffin31 isn't connected. In Claude Code, run /mcp and sign in to the Griffin31 server. In Claude chat, connect Griffin31 under Connectors. Then ask me again."
+"Griffin31 isn't connected. Connect Griffin31 in your client’s plugin or MCP settings and sign in with Microsoft. Then ask me again."
 
 ## Rules that never bend
 
@@ -30,7 +34,7 @@ If the Griffin31 tools are missing, or a call fails because the user isn't signe
 
 ## For each recommendation key
 
-1. **Read it.** Call `get_recommendations` with `keys` set to the key. The default detail is the full record. Note the state, evidence, remediation, user impact, licences and `related`.
+1. **Read it.** Call `get_recommendations` with `keys` set to an array containing the key. The default detail is the full record. Note the state, evidence, remediation, user impact, licences and `related`.
 2. **Check it still needs work.** If the state is passed, approved or exempted, it is done: say so and skip it. If the portal already shows the target value while Griffin31 says failed or partial, change nothing and tell the engineer what differs.
 3. **Check the related ones.** If a related recommendation is failed or unreviewed and this fix depends on it (for example a Conditional Access policy that must exclude emergency access accounts that do not exist yet), say so and propose to do that one first.
 4. **Read the delivery guide.** In a project, use the project's guide and the engineer's answers already in this conversation. Otherwise call `get_delivery_guide` with the key and follow the guide. On a Trial account there is no guide: say so once and go on.
@@ -62,8 +66,8 @@ Never put a password, token or key in the record.
 
 ## After the changes
 
-Griffin31 shows the new state only after its next scan. Tell the engineer that each fix is applied, and that the state updates once `get_account` shows a later `lastScanEnd`. Do not report a recommendation as passed before that. The case stays In progress until then: Griffin31 closes it when the recommendation passes.
+Griffin31 shows the new state only after its next scan. Report only verified fixes as applied, label walkthrough results as user-reported, and that the state updates once `get_account` shows a later `lastScanEnd`. Do not report a recommendation as passed before that. The case stays In progress until then: Griffin31 closes it when the recommendation passes.
 
 Close with a short list: what was changed, and what was skipped and why. In a project, propose the next recommendation from `get_case` on the project's case (`progress.next`).
 
-When a project's `progress.needsAction` is 0 after a scan, offer to close its case: `upsert_case` with its `key`, `status` `done` and `outcome` `completed`, with a short comment of what was delivered. When the engineer stops a project, close it with `outcome` `wontdo` and the reason as the comment.
+When a project's `progress.needsAction` is 0 after a scan, offer to close its case: `upsert_case` with its `key`, `status` `done` and `outcome` `completed`, with a short comment of what was delivered. When the engineer confirms stopping a project, close it with `status` `done` and `outcome` `wontdo` and the reason as the comment.

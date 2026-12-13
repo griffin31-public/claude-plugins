@@ -1,24 +1,60 @@
 <p align="center"><img src=".claude-plugin/icon.png" alt="Griffin31" width="96"></p>
 
-# Griffin31 for Claude
+# Griffin31 for Claude, Codex and Copilot
 
-See, prove and fix your Microsoft 365 security from Claude. This plugin connects Claude to your [Griffin31](https://www.griffin31.com) account: it shows where the tenant stands, picks what to fix first, and walks you through each fix in the Microsoft admin portals.
+See, prove and fix your Microsoft 365 security from your assistant. This plugin connects your assistant to your [Griffin31](https://www.griffin31.com) account: it shows where the tenant stands, picks what to fix first, and walks you through each fix in the Microsoft admin portals.
 
 ## What you can do
 
 - **Get started:** your score, where to begin (fix-first items, quick wins, stories and threats) and a plan for the open recommendations, with their risk, effort and the related checks to fix together.
-- **Remediate:** apply one approved change at a time in the portals you're signed in to, with a record of each in the chat.
+- **Remediate:** apply one approved change at a time in the portals you're signed in to, with a record in the Griffin31 case or in chat.
 
-Griffin31's tools only read your account. Every change in the tenant is one you approve.
+Griffin31 can read assessments and, with write permission and confirmation, manage cases. Microsoft 365 portal changes require separate approval for each change. Without browser control, use the guided walkthrough.
 
-## Connector or plugin
+## Codex and GitHub Copilot CLI
+
+Both clients can use the root Agent Plugins package. The MCP client handles OAuth discovery at the HTTPS endpoint. Sign in to Griffin31 when prompted. Grant read scopes for assessment and cases:write only for case management.
+
+To test this branch in Codex, run:
+
+```bash
+codex plugin marketplace add griffin31-public/claude-plugins --ref codex/portable-plugin
+```
+
+Select Griffin31 in the plugin directory and install it. After merge, omit the ref to track the default branch.
+
+For GitHub Copilot CLI, after this version reaches the default branch:
+
+```bash
+copilot plugin install griffin31-public/claude-plugins
+```
+
+## Microsoft 365 Copilot Cowork
+
+Build the packages with Python 3.9 or later from the repository root:
+
+```bash
+python3 build.py
+```
+
+The dist folder contains the portable ZIP and a Microsoft 365 skills-only ZIP. Use the latter only where Griffin31 tools are already available. For a package that includes the remote MCP connector, [register dynamic OAuth in Microsoft Developer Portal](https://learn.microsoft.com/en-us/plugins/configure-plugin-mcp-servers) and run:
+
+```bash
+python3 build.py --dcr-reference "YOUR_MICROSOFT_DCR_REFERENCE_ID"
+```
+
+Pass only the configuration reference, never a secret. The connected ZIP uses dynamic tool discovery. Validate the ZIP in Developer Portal and test in a tenant supporting manifest 1.30, agentSkills and the chosen connector authentication. Use one Microsoft variant at a time. Both use the same app ID. For upgrades increase the version in plugin.json. If updating an existing app, use its registered ID in microsoft365/manifest.json.
+
+All builds use the same two skill files. Test with "Where does this tenant stand?" and verify the account before requesting any change. The portable ZIP targets direct client use, not public directory submission.
+
+## Claude connector or plugin
 
 Use one of the two, never both:
 
 - **The Griffin31 connector**, from the Claude connectors directory. It brings the tools and the two skills. This is the default.
 - **This plugin**, when your organization has no skills from connectors. It brings the same tools and the same two skills.
 
-## Install
+## Install in Claude
 
 In Claude Code:
 
@@ -43,7 +79,7 @@ In Claude, install the plugin, open its Connectors tab, connect Griffin31 and si
 
 You can also start a skill directly with `/griffin31:get-started` or `/griffin31:remediate MS-ENT-31`.
 
-## Troubleshooting
+## Claude troubleshooting
 
 - **Griffin31 tools fail with an authorization error:** the sign-in is missing or has ended. In Claude Code run `/mcp`, choose `griffin31` and sign in again; in Claude, connect Griffin31 again on the plugin's Connectors tab.
 - **No Griffin31 tools at all:** run `/mcp` and check that the `griffin31` server is connected.
