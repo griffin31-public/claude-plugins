@@ -14,7 +14,7 @@
   },
   "description": {
     "short": "See, prove and fix your Microsoft 365 security.",
-    "full": "Griffin31 shows where your Microsoft 365 tenant stands, picks what to fix first, and walks you through each approved fix in the Microsoft admin portals. Griffin31's tools only read your account; every change in the tenant is one you approve."
+    "full": "Griffin31 shows where your Microsoft 365 tenant stands, picks what to fix first, and walks you through each approved fix in the Microsoft admin portals. Griffin31's tools read your account and record the work in Griffin31 cases; every change in the tenant is one you approve."
   },
   "icons": { "color": "color.png", "outline": "outline.png" },
   "accentColor": "#252525",
