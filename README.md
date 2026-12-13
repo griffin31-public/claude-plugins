@@ -11,7 +11,7 @@ See, prove and fix your Microsoft 365 security from Claude. This plugin connects
 
 ## What the plugin changes
 
-- **In your Griffin31 account:** the tools read your score, recommendations, stories, threats and cases. One tool, `upsert_case`, writes: it opens, updates and closes cases (owner, status, outcome and comments) to track the work. It needs write access to cases; without it, the record stays in the chat.
+- **In your Griffin31 account:** the tools read your score, recommendations, stories, threats and cases. One tool, `upsert_case`, writes: it opens, updates and closes cases (owner, status, outcome and comments) to track the work. Starting a story or threat opens a case for it and one for each of its recommendations that need action, assigned to you. It needs write access to cases; without it, your assistant gives the record in the chat instead.
 - **In the Microsoft 365 tenant:** the Griffin31 tools change nothing. The Remediate skill guides changes in the admin portals you're signed in to, one at a time, and every one is a change you approve.
 
 ## Connector or plugin
