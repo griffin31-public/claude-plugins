@@ -1,0 +1,26 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Work a Griffin31 account: pick where to start, plan what to fix, and remediate it in the Microsoft portals.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Griffin31",
+        "developerName": "Griffin31",
+        "shortDescription": "Fix Microsoft 365 security",
+        "longDescription": "See, prove and fix your Microsoft 365 security. Griffin31 shows where the tenant stands, picks what to fix first, and walks you through each approved fix in the Microsoft admin portals.",
+        "category": "Productivity",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+        "defaultPrompt": [
+          "Where does this tenant stand, and what should I fix first?",
+          "Show me the quick wins.",
+          "Fix MS-ENT-31."
+        ],
+        "websiteURL": "https://www.griffin31.com",
+        "supportURL": "https://www.griffin31.com/contact/",
+        "privacyPolicyURL": "https://www.griffin31.com/privacy-policy/",
+        "termsOfServiceURL": "https://www.griffin31.com/terms/"
+      }
+    }
+  }
+}
