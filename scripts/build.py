@@ -95,10 +95,18 @@ def check(target: str, stage: Path) -> list[str]:
             schema = json.load(response)
         data = json.loads((stage / name).read_text())
         if name == "mcp.json":
-            # OpenAI reads its sign-in settings from extensions on the server entry, which the
-            # Agent Plugins 1.0.0 schema doesn't allow yet. Check the rest against the schema.
-            for server in data["mcpServers"].values():
-                server.pop("extensions", None)
+            # OpenAI's docs put sign-in on the server entry, in extensions["com.openai"].auth,
+            # which the Agent Plugins 1.0.0 schema doesn't allow. This ZIP is only for OpenAI,
+            # so check that block against OpenAI's required fields, then the rest against the schema.
+            for key, server in data["mcpServers"].items():
+                extensions = server.pop("extensions", {})
+                auth = extensions.get("com.openai", {}).get("auth", {})
+                if set(extensions) - {"com.openai"} or set(extensions.get("com.openai", {})) - {"auth"}:
+                    errors.append(f"mcp.json {key}: extensions may hold only com.openai.auth")
+                if auth.get("type") != "oauth" or not all(
+                    auth.get(f) for f in ("authorizationUrl", "tokenUrl")
+                ) or not auth.get("client", {}).get("mode"):
+                    errors.append(f"mcp.json {key}: com.openai.auth needs type oauth, authorizationUrl, tokenUrl and client.mode")
         validator = jsonschema.validators.validator_for(schema)(schema)
         errors += [f"{name} {list(e.path)}: {e.message[:200]}" for e in validator.iter_errors(data)]
     # Cowork and the Agent Skills standard: the skill name is the folder name, in kebab-case.
