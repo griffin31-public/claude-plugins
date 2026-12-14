@@ -1,0 +1,15 @@
+# The workflow passes the version from .claude-plugin/plugin.json, so no label sets it.
+name-template: "v$RESOLVED_VERSION"
+tag-template: "v$RESOLVED_VERSION"
+
+template: |
+  ## Changes
+
+  $CHANGES
+
+  ## Packages
+
+  - `griffin31-chatgpt-$RESOLVED_VERSION.zip`: ChatGPT and Codex
+  - `griffin31-cowork-$RESOLVED_VERSION.zip`: Microsoft 365 Copilot Cowork
+
+  For Claude, install the plugin from this repository's marketplace (see the README).

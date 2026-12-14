@@ -1,0 +1,73 @@
+name: Release Drafter
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: read
+
+concurrency:
+  group: release-drafter
+  cancel-in-progress: false
+
+jobs:
+  draft-release:
+    # A manual run from another branch would attach that branch's packages to main's draft.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Read the plugin version
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -er .version .claude-plugin/plugin.json)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          published=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 1000 --json tagName,isDraft --jq "any(.[]; .tagName == \"v$version\" and (.isDraft | not))")
+          echo "published=$published" >> "$GITHUB_OUTPUT"
+          if [ "$published" = true ]; then
+            echo "::notice::v$version is already published. Bump the version in .claude-plugin/plugin.json to draft the next release."
+          fi
+
+      - name: Draft the release notes
+        id: draft
+        if: steps.version.outputs.published == 'false'
+        uses: release-drafter/release-drafter@v7
+        with:
+          version: ${{ steps.version.outputs.version }}
+          # The commit the packages are built from, so the tag matches them even if main moves on.
+          commitish: ${{ github.sha }}
+
+      - uses: jdx/mise-action@v5
+        if: steps.version.outputs.published == 'false'
+
+      - name: Build the packages and attach them to the draft
+        if: steps.version.outputs.published == 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ steps.draft.outputs.id }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          : "${RELEASE_ID:?release-drafter returned no release id}"
+          mise run build
+          # Replace every asset, so a draft whose version moved keeps no older ZIP.
+          # The listing is its own command so that a failed listing stops the step.
+          assets=$(gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" --jq '.[].id')
+          for asset in $assets; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/releases/assets/$asset"
+          done
+          # Each package goes up twice: with the version in its name, and without it, so that
+          # releases/latest/download/griffin31-cowork.zip always gives the newest one.
+          for package in dist/*.zip; do
+            name=$(basename "$package")
+            for asset_name in "$name" "${name%-"$VERSION".zip}.zip"; do
+              gh api --method POST "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$asset_name" \
+                --header "Content-Type: application/zip" --input "$package" --silent
+            done
+          done
