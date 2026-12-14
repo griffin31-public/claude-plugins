@@ -47,14 +47,16 @@ You can start a skill directly with `/griffin31:get-started` or `/griffin31:reme
 
 Add Griffin31 from the plugin directory, connect it and sign in with your Microsoft account.
 
-The package is `griffin31-chatgpt-<version>.zip` (see [Build the packages](#build-the-packages)).
+The package is `griffin31-chatgpt-<version>.zip`, attached to each [release](https://github.com/griffin31-public/claude-plugins/releases/latest).
 
 ## Microsoft 365 Copilot Cowork
+
+Download `griffin31-cowork-<version>.zip` from the [latest release](https://github.com/griffin31-public/claude-plugins/releases/latest).
 
 - **For yourself:** in Cowork, open **Plugins**, select **Add** > **Upload** and choose `griffin31-cowork-<version>.zip`. Keep it shared with **Only you** while you test.
 - **For your organization:** a Microsoft 365 admin uploads the same ZIP in the **Microsoft 365 admin center** > **Manage apps** > **Upload custom app**, then chooses who gets it.
 
-When you first use it, connect Griffin31 and sign in with your Microsoft account. Cowork registers its own sign-in with Griffin31, so there's nothing to set up.
+When you first use it, connect Griffin31 and sign in with your Microsoft account. Cowork registers its own sign-in with Griffin31, so there's nothing to set up. Start a new task after you connect: a task opened before the connection can fail.
 
 ## Try it
 
@@ -83,6 +85,7 @@ mise run build
 This writes `dist/griffin31-chatgpt-<version>.zip` and `dist/griffin31-cowork-<version>.zip` and checks each manifest against its schema. `mise run build:chatgpt` and `mise run build:cowork` build one, and `mise run clean` removes `dist/`.
 
 - **One source:** both packages take the skills from `skills/`, and the name and version from `.claude-plugin/plugin.json`. To release, change the version there only.
+- **Releases:** each push to `main` builds both packages and attaches them to a draft release `v<version>`, with notes from the merged pull requests. Publish the draft to release it. Once `v<version>` is published, the next draft waits for a new version.
 - **Per-platform files:** `packaging/chatgpt/` (listing details and the OAuth sign-in) and `packaging/cowork/` (the Microsoft 365 app manifest and its icons).
 - **Sign-in text:** the skills tell Claude users how to connect. The build replaces that sentence with each platform's own.
 
