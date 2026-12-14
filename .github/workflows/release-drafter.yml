@@ -20,7 +20,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
       - name: Read the plugin version
         id: version
@@ -38,13 +38,13 @@ jobs:
       - name: Draft the release notes
         id: draft
         if: steps.version.outputs.published == 'false'
-        uses: release-drafter/release-drafter@v7
+        uses: release-drafter/release-drafter@v7.11.0
         with:
           version: ${{ steps.version.outputs.version }}
           # The commit the packages are built from, so the tag matches them even if main moves on.
           commitish: ${{ github.sha }}
 
-      - uses: jdx/mise-action@v5
+      - uses: jdx/mise-action@v5.6.0
         if: steps.version.outputs.published == 'false'
 
       - name: Build the packages and attach them to the draft
