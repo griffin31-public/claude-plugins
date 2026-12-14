@@ -1,0 +1,19 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "griffin31": {
+      "type": "streamable-http",
+      "url": "https://api.griffin31.ai/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://api.griffin31.ai/oauth/auth",
+            "tokenUrl": "https://api.griffin31.ai/oauth/token",
+            "client": { "mode": "cimd" }
+          }
+        }
+      }
+    }
+  }
+}

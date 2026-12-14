@@ -1,8 +1,8 @@
 <p align="center"><img src=".claude-plugin/icon.png" alt="Griffin31" width="96"></p>
 
-# Griffin31 for Claude
+# Griffin31 plugin
 
-See, prove and fix your Microsoft 365 security from Claude. This plugin connects Claude to your [Griffin31](https://www.griffin31.com) account: it shows where the tenant stands, picks what to fix first, and walks you through each fix in the Microsoft admin portals.
+See, prove and fix your Microsoft 365 security from your AI assistant. This plugin connects Claude, ChatGPT, Codex or Microsoft 365 Copilot Cowork to your [Griffin31](https://www.griffin31.com) account: it shows where the tenant stands, picks what to fix first, and walks you through each fix in the Microsoft admin portals.
 
 ## What you can do
 
@@ -14,14 +14,18 @@ See, prove and fix your Microsoft 365 security from Claude. This plugin connects
 - **In your Griffin31 account:** the tools read your score, recommendations, stories, threats and cases. One tool, `upsert_case`, writes: it opens, updates and closes cases (owner, status, outcome and comments) to track the work. Starting a story or threat opens a case for it and one for each of its recommendations that need action, assigned to you. It needs write access to cases; without it, your assistant gives the record in the chat instead.
 - **In the Microsoft 365 tenant:** the Griffin31 tools change nothing. The Remediate skill guides changes in the admin portals you're signed in to, one at a time, and every one is a change you approve.
 
-## Connector or plugin
+Every platform gets the same two skills and the same Griffin31 tools. You sign in with your Microsoft account; no token is needed.
+
+## Claude
+
+### Connector or plugin
 
 Use one of the two, never both:
 
 - **The Griffin31 connector**, from the Claude connectors directory. It brings the tools and the two skills. This is the default.
 - **This plugin**, when your organization has no skills from connectors. It brings the same tools and the same two skills.
 
-## Install
+### Install
 
 In Claude Code:
 
@@ -33,9 +37,24 @@ claude plugin marketplace add griffin31-public/claude-plugins
 claude plugin install griffin31@griffin31-plugins
 ```
 
-Then start a new session, run `/mcp`, choose `griffin31` and sign in with your Microsoft account. No token is needed.
+Then start a new session, run `/mcp`, choose `griffin31` and sign in with your Microsoft account.
 
 In Claude, install the plugin, open its Connectors tab, connect Griffin31 and sign in with your Microsoft account.
+
+You can start a skill directly with `/griffin31:get-started` or `/griffin31:remediate MS-ENT-31`.
+
+## ChatGPT and Codex
+
+Add Griffin31 from the plugin directory, connect it and sign in with your Microsoft account.
+
+The package is `griffin31-chatgpt-<version>.zip` (see [Build the packages](#build-the-packages)).
+
+## Microsoft 365 Copilot Cowork
+
+- **For yourself:** in Cowork, open **Plugins**, select **Add** > **Upload** and choose `griffin31-cowork-<version>.zip`. Keep it shared with **Only you** while you test.
+- **For your organization:** a Microsoft 365 admin uploads the same ZIP in the **Microsoft 365 admin center** > **Manage apps** > **Upload custom app**, then chooses who gets it.
+
+When you first use it, connect Griffin31 and sign in with your Microsoft account. Cowork registers its own sign-in with Griffin31, so there's nothing to set up.
 
 ## Try it
 
@@ -44,16 +63,33 @@ In Claude, install the plugin, open its Connectors tab, connect Griffin31 and si
 - "Plan the open recommendations in the story we need to close this quarter."
 - "Fix MS-ENT-31."
 
-You can also start a skill directly with `/griffin31:get-started` or `/griffin31:remediate MS-ENT-31`.
-
 ## Troubleshooting
 
-- **Griffin31 tools fail with an authorization error:** the sign-in is missing or has ended. In Claude Code run `/mcp`, choose `griffin31` and sign in again; in Claude, connect Griffin31 again on the plugin's Connectors tab.
-- **No Griffin31 tools at all:** run `/mcp` and check that the `griffin31` server is connected.
-- **Every Griffin31 tool or skill shows twice:** the connector and the plugin are both on. Keep one.
+- **Griffin31 tools fail with an authorization error:** the sign-in is missing or has ended. Sign in again: in Claude Code run `/mcp` and choose `griffin31`; in Claude, connect Griffin31 again on the plugin's Connectors tab; in ChatGPT, Codex or Cowork, reconnect the Griffin31 plugin.
+- **No Griffin31 tools at all:** check that the Griffin31 plugin is on and connected. In Claude Code, run `/mcp`.
+- **Every Griffin31 tool or skill shows twice in Claude:** the connector and the plugin are both on. Keep one.
 - **Some recommendations show as blocked or missing:** Griffin31 can't assess what it lacks permissions or licences for. The start of every session says which; the dashboard shows how to grant them.
 - **A fix doesn't show as passed:** results change only with the next scan. Check the last scan time in the dashboard.
 - **Remediate stops before a change:** the browser is signed in to a different tenant than the Griffin31 account, or the portal doesn't match the steps. Sign in to the right tenant, or tell support what differs.
+
+## Build the packages
+
+The Claude plugin is this repository as it is; it needs no build. The ChatGPT/Codex and Cowork packages are built from it with [mise](https://mise.jdx.dev):
+
+```bash
+mise run build
+```
+
+This writes `dist/griffin31-chatgpt-<version>.zip` and `dist/griffin31-cowork-<version>.zip` and checks each manifest against its schema. `mise run build:chatgpt` and `mise run build:cowork` build one, and `mise run clean` removes `dist/`.
+
+- **One source:** both packages take the skills from `skills/`, and the name and version from `.claude-plugin/plugin.json`. To release, change the version there only.
+- **Per-platform files:** `packaging/chatgpt/` (listing details and the OAuth sign-in) and `packaging/cowork/` (the Microsoft 365 app manifest and its icons).
+- **Sign-in text:** the skills tell Claude users how to connect. The build replaces that sentence with each platform's own.
+
+To publish:
+
+- **ChatGPT and Codex:** upload the ZIP in the OpenAI Platform plugin submission. Category, review test cases, reviewer credentials, domain verification and the demo recording are set there.
+- **Copilot Cowork:** upload the ZIP as described above, or submit it to the Microsoft 365 App Store through [Partner Center](https://partner.microsoft.com).
 
 ## Support
 

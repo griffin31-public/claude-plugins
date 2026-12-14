@@ -1,0 +1,32 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.29/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.29",
+  "id": "d655b42c-a1dc-41ca-b956-4f9ecb2526cc",
+  "developer": {
+    "name": "Griffin31",
+    "websiteUrl": "https://www.griffin31.com",
+    "privacyUrl": "https://www.griffin31.com/privacy-policy/",
+    "termsOfUseUrl": "https://www.griffin31.com/terms/"
+  },
+  "name": {
+    "short": "Griffin31",
+    "full": "Griffin31 for Copilot Cowork"
+  },
+  "description": {
+    "short": "See, prove and fix your Microsoft 365 security.",
+    "full": "Griffin31 shows where your Microsoft 365 tenant stands, picks what to fix first, and walks you through each approved fix in the Microsoft admin portals. Griffin31's tools read your account and record the work in Griffin31 cases; every change in the tenant is one you approve."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#252525",
+  "agentSkills": [],
+  "agentConnectors": [
+    {
+      "id": "griffin31",
+      "displayName": "Griffin31",
+      "description": "Your Griffin31 account: score, recommendations, stories, threats and cases.",
+      "toolSource": {
+        "remoteMcpServer": { "mcpServerUrl": "https://api.griffin31.ai/mcp" }
+      }
+    }
+  ]
+}

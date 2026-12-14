@@ -1,0 +1,21 @@
+# Build the Griffin31 plugin for other platforms. The Claude plugin needs no build.
+# Output: dist/griffin31-<target>-<version>.zip
+
+[tools]
+uv = "latest"
+
+[tasks.build]
+description = "Build the ChatGPT/Codex and Copilot Cowork packages and check them"
+run = "uv run scripts/build.py all --check"
+
+[tasks."build:chatgpt"]
+description = "Build the ChatGPT/Codex package"
+run = "uv run scripts/build.py chatgpt --check"
+
+[tasks."build:cowork"]
+description = "Build the Copilot Cowork package"
+run = "uv run scripts/build.py cowork --check"
+
+[tasks.clean]
+description = "Remove dist/"
+run = "rm -rf dist"
