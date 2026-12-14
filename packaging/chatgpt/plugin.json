@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "description": "Work a Griffin31 account: pick where to start, plan what to fix, and remediate it in the Microsoft portals.",
+  "description": "Work a Griffin31 account: pick where to start, plan what to fix, remediate it in the Microsoft portals, and track the work in Griffin31 cases.",
   "extensions": {
     "com.openai": {
       "interface": {
