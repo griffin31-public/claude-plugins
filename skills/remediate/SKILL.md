@@ -52,7 +52,9 @@ A manual recommendation has no automatic check: an administrator reviews the set
 
 After each change, write a short record: key and title, tenant name and id, the date and time of the approval, the engineer who approved, the setting and its value before and after, the portal path, and the Griffin31 state before the change.
 
-Add the record to the case as a comment with `upsert_case`, and give the engineer the case's "See in Griffin31" link. For a screenshot of the setting, the engineer opens that link, edits the comment and attaches the image.
+Add the record to the case as a comment with `upsert_case`, and give the engineer the case's "See in Griffin31" link.
+
+For a screenshot of the setting: if `attach_comment_images` is among your tools, ask the engineer to attach the screenshot in the chat (never capture it yourself) and attach it to that comment, using the `commentNumber` that `upsert_case` returned. If that tool is not listed, or its call is refused, do not retry: the engineer opens the link, edits the comment and attaches the image.
 
 Without the case tools, give the record in the chat and advise the engineer to keep it, with their own screenshots of the setting, as their evidence.
 
